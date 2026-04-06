@@ -1,0 +1,174 @@
+/* ==================== FINAL COMPACT FOOTER - ZERO GAP ==================== */
+.footer {
+  background: #0e1c2f;
+  color: rgba(255,255,255,0.85);
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  left: 0;
+  right: 0;
+  position: relative;
+}
+
+.footer-inner {
+  padding: 42px 0 28px;   /* Reduced height */
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+  width: 100%;
+}
+
+.f-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.4fr;
+  gap: 40px;
+}
+
+.f-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.logo-box {
+  width: 40px;
+  height: 40px;
+  background: #1A6FA8;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+}
+
+.logo-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: white;
+}
+
+.logo-sub {
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.f-about {
+  line-height: 1.6;
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+  max-width: 260px;
+}
+
+.f-socs {
+  display: flex;
+  gap: 10px;
+}
+
+.f-soc {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+}
+
+.f-soc:hover {
+  background: #1A6FA8;
+  transform: translateY(-3px) scale(1.1);
+}
+
+.f-ct {
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+.f-links li {
+  margin-bottom: 8px;
+}
+
+.f-links a {
+  color: rgba(255,255,255,0.85);
+  transition: all 0.25s ease;
+}
+
+.f-links a:hover {
+  color: #60a5fa;
+  padding-left: 5px;
+}
+
+.f-contact li {
+  margin-bottom: 9px;
+  line-height: 1.45;
+}
+
+.f-appt-btn {
+  margin-top: 16px;
+  background: #1A6FA8;
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 9999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.f-appt-btn:hover {
+  background: #145a8a;
+  transform: translateY(-2px);
+}
+
+.f-bot {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 16px 0;
+  font-size: 0.83rem;
+}
+
+.f-bot .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.f-bot-links a {
+  color: rgba(255,255,255,0.65);
+  margin-left: 20px;
+  transition: color 0.3s;
+}
+
+.f-bot-links a:hover {
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .f-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .f-grid {
+    grid-template-columns: 1fr;
+  }
+  .container {
+    padding: 0 20px;
+  }
+}

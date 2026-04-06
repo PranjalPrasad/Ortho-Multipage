@@ -1,0 +1,513 @@
+/* assets/css/header.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.header {
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-family: 'Poppins', sans-serif;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  left: 0;
+  right: 0;
+}
+
+nav {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  height: 85px;
+}
+
+#logo {
+  font-size: 29px;
+  font-weight: 700;
+  color: #1e40af;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#logo span {
+  color: #0ea5e9;
+}
+
+.links {
+  display: flex;
+  gap: 35px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.links li a {
+  text-decoration: none;
+  color: #1e3a8a;
+  font-weight: 500;
+  font-size: 15.8px;
+  transition: color 0.3s;
+  white-space: nowrap;
+}
+
+.links li a:hover {
+  color: #0ea5e9;
+}
+
+.book-btn {
+  background-color: #0ea5e9;
+  color: white;
+  border: none;
+  padding: 14px 36px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 15.2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+  white-space: nowrap;
+}
+
+.book-btn:hover {
+  background-color: #0284c8;
+  transform: translateY(-2px);
+}
+
+.arrow {
+  font-size: 19px;
+}
+
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 32px;
+  color: #1e3a8a;
+  cursor: pointer;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+  display: none;
+  background: white;
+  padding: 25px 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.mobile-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 25px 0;
+}
+
+.mobile-menu li a {
+  display: block;
+  padding: 14px 0;
+  color: #1e3a8a;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.mobile-book-btn {
+  width: 100%;
+  justify-content: center;
+  font-size: 16.5px;
+  padding: 16px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .links {
+    display: none;
+  }
+  .hamburger {
+    display: block;
+  }
+  .mobile-menu.active {
+    display: block;
+  }
+  nav {
+    padding: 18px 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  nav {
+    padding: 16px 20px;
+  }
+  #logo {
+    font-size: 26px;
+  }
+}
+
+
+/* ==================== BOOK APPOINTMENT MODAL ==================== */
+.modal-bd {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 28, 47, 0.85);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+
+.modal-bd.on {
+  display: flex;
+}
+
+.modal-box {
+  background: #fff;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 580px;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(14, 28, 47, 0.25);
+  animation: modalPop 0.3s ease;
+}
+
+@keyframes modalPop {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Modal Header */
+.m-hdr {
+  background: #1A6FA8;
+  color: white;
+  padding: 22px 28px 18px;
+  border-radius: 16px 16px 0 0;
+  position: relative;
+}
+
+.m-hdr h2 {
+  font-size: 1.45rem;
+  margin-bottom: 4px;
+}
+
+.m-hdr p {
+  opacity: 0.85;
+  font-size: 0.9rem;
+}
+
+.m-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-close:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* Progress Steps */
+.asteps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 30px 10px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.as {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.as span {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.as.active {
+  color: #1A6FA8;
+}
+
+.as.active span {
+  background: #1A6FA8;
+  color: white;
+}
+
+.asdiv {
+  flex: 1;
+  height: 2px;
+  background: #e2e8f0;
+  margin: 0 8px;
+  min-width: 20px;
+}
+
+/* Modal Body */
+.m-body {
+  padding: 24px 28px 32px;
+}
+
+.apt {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.aps {
+  color: #64748b;
+  margin-bottom: 20px;
+  font-size: 0.92rem;
+}
+
+/* Service & Doctor Cards */
+.sgrid, .dlist {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.sgrid {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.sci, .dci {
+  padding: 14px 12px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.sci:hover, .dci:hover {
+  border-color: #1A6FA8;
+  background: rgba(26, 111, 168, 0.05);
+}
+
+.sc input:checked + .sci,
+.dc input:checked + .dci {
+  border-color: #1A6FA8;
+  background: rgba(26, 111, 168, 0.08);
+}
+
+.sic {
+  font-size: 2rem;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.snm {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+
+.sdc {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+/* Form Fields */
+.fg {
+  margin-bottom: 16px;
+}
+
+.fl {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.fi {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.fi:focus {
+  border-color: #1A6FA8;
+  box-shadow: 0 0 0 3px rgba(26, 111, 168, 0.15);
+}
+
+.fta {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Buttons */
+.anav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.btn {
+  padding: 12px 28px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s;
+}
+
+.btn-p {
+  background: #1A6FA8;
+  color: white;
+}
+
+.btn-p:hover {
+  background: #145A8A;
+  transform: translateY(-2px);
+}
+
+.btn-o {
+  background: transparent;
+  color: #1A6FA8;
+  border: 2px solid #1A6FA8;
+}
+
+.btn-g {
+  background: #F4A832;
+  color: #0f172a;
+}
+
+.btn-g:hover {
+  background: #e09628;
+}
+
+/* Success Screen */
+.succ {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.sib {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.succ h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+
+.sref {
+  background: #f1f5f9;
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin: 20px 0;
+  font-size: 0.95rem;
+}
+/* Add these missing doctor card styles */
+.dci {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+}
+
+.dav {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #1A6FA8, #0e4a73);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.dname {
+  display: block;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.dspec {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+/* Hide radio buttons but keep them functional */
+.sc input, .dc input {
+  display: none;
+}
+
+/* Step visibility */
+.ap {
+  display: none;
+}
+
+.ap.on {
+  display: block;
+}
+
+/* Modal animation */
+@keyframes modalPop {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-bd {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 28, 47, 0.85);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+
+.modal-bd.on {
+  display: flex;
+}

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"/>
+  <title>Other Services - CityOrtho | Best Orthopedic Clinic in Pune</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/assets/css/global.css"/>
+  <link rel="stylesheet" href="/assets/css/header.css"/>
+  <link rel="stylesheet" href="/assets/css/footer.css"/>
+
+  <style>
+    body {
+      font-family: 'Nunito Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .section-title {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Critical responsive fixes */
+    body { overflow-x: hidden; width: 100%; position: relative; }
+    img, video, svg { max-width: 100%; height: auto; }
+    * { box-sizing: border-box; }
+
+    /* CityOrtho Blue Theme */
+    :root {
+      --city-blue: #0EA5E9;
+      --city-dark-blue: #0284C8;
+    }
+
+    .reveal, .reveal-left, .reveal-right {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .reveal.visible, .reveal-left.visible, .reveal-right.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left { transform: translateX(-60px); }
+    .reveal-right { transform: translateX(60px); }
+
+    /* Video Banner */
+    .hero-video {
+      object-fit: cover;
+      filter: brightness(0.75);
+    }
+
+    .section-title {
+      font-size: 2.25rem;
+      line-height: 1.2;
+    }
+
+    /* Exactly 10px space between sections */
+    section {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div id="header-placeholder"></div>
+
+  <!-- HERO SECTION - Background Video Banner -->
+  <section class="hero relative min-h-[75vh] flex items-center overflow-hidden bg-gray-900">
+    
+    <!-- Background Video -->
+    <video class="hero-video absolute inset-0 w-full h-full" 
+           src="/assets/Img/ortho-home-page-video.mp4" 
+           autoplay muted loop playsinline preload="auto">
+    </video>
+
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60"></div>
+
+    <!-- Content -->
+    <div class="container relative z-10 max-w-5xl mx-auto px-6 text-center">
+      <div class="max-w-2xl mx-auto">
+        <span class="inline-block px-5 py-2 bg-white/90 text-sky-700 rounded-full text-sm font-medium mb-6">Additional Care</span>
+        <h1 class="text-white text-5xl md:text-6xl font-bold leading-tight mb-6">
+          Other Services
+        </h1>
+        <p class="text-white/90 text-xl">
+          Complete orthopedic support beyond surgery — from diagnostics to recovery
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom Wave -->
+    <svg class="absolute bottom-0 left-0 w-full h-20 text-white" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="currentColor"/>
+    </svg>
+  </section>
+
+  <!-- DIAGNOSTICS & IMAGING -->
+  <section class="py-8 bg-white">
+    <div class="container max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-7 reveal-left">
+          <span class="px-4 py-1.5 bg-sky-100 text-sky-700 rounded-3xl text-xs font-medium">Accurate Diagnosis</span>
+          <h2 class="section-title text-gray-900 mt-5 mb-4">Diagnostics & Imaging</h2>
+          <p class="text-gray-600 mb-6">
+            Advanced imaging facilities including Digital X-ray, MRI, CT Scan, and Bone Densitometry for precise diagnosis.
+          </p>
+          <ul class="space-y-3 text-gray-600">
+            <li class="flex items-center gap-3"><span class="text-emerald-500 text-lg">✓</span> Digital X-Ray</li>
+            <li class="flex items-center gap-3"><span class="text-emerald-500 text-lg">✓</span> MRI & CT Scan</li>
+            <li class="flex items-center gap-3"><span class="text-emerald-500 text-lg">✓</span> DEXA Bone Density Test</li>
+          </ul>
+        </div>
+        <div class="md:col-span-5 reveal-right">
+          <div class="rounded-3xl overflow-hidden shadow-xl">
+            <img src="/assets/Img/Diagnostics & Imaging.jpg" alt="Diagnostics" class="w-full">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAIN MANAGEMENT -->
+  <section class="py-8 bg-gray-50">
+    <div class="container max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-5 reveal-left">
+          <div class="rounded-3xl overflow-hidden shadow-xl">
+            <img src="/assets/Img/Pain Management.jpg" alt="Pain Management" class="w-full">
+          </div>
+        </div>
+        <div class="md:col-span-7 reveal-right">
+          <span class="px-4 py-1.5 bg-sky-100 text-sky-700 rounded-3xl text-xs font-medium">Non-Surgical</span>
+          <h2 class="section-title text-gray-900 mt-5 mb-4">Pain Management</h2>
+          <p class="text-gray-600 mb-6">
+            Non-surgical pain relief procedures including epidural injections, nerve blocks, PRP therapy, and ozone therapy.
+          </p>
+          <ul class="space-y-3 text-gray-600">
+            <li class="flex items-center gap-3"><span class="text-emerald-500 text-lg">✓</span> PRP & Stem Cell Therapy</li>
+            <li class="flex items-center gap-3"><span class="text-emerald-500 text-lg">✓</span> Joint & Spine Injections</li>
+            <li class="flex items-center gap-3"><span class="text-emerald-500 text-lg">✓</span> Ozone Disc Therapy</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORTHOTICS & PROSTHETICS -->
+  <section class="py-8 bg-white">
+    <div class="container max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-7 reveal-left">
+          <span class="px-4 py-1.5 bg-sky-100 text-sky-700 rounded-3xl text-xs font-medium">Support Devices</span>
+          <h2 class="section-title text-gray-900 mt-5 mb-4">Orthotics & Prosthetics</h2>
+          <p class="text-gray-600 mb-6">
+            Custom braces, splints, shoe inserts, and prosthetic limbs designed for comfort and functionality.
+          </p>
+        </div>
+        <div class="md:col-span-5 reveal-right">
+          <div class="rounded-3xl overflow-hidden shadow-xl">
+            <img src="/assets/Img/Orthotics & Prosthetics.jpg" alt="Orthotics" class="w-full">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OSTEOPOROSIS & BONE HEALTH -->
+  <section class="py-8 bg-gray-50">
+    <div class="container max-w-6xl mx-auto px-6">
+      <div class="text-center mb-10 reveal">
+        <h2 class="section-title text-gray-900">Osteoporosis & Bone Health</h2>
+      </div>
+      <div class="max-w-2xl mx-auto text-center text-gray-600">
+        Comprehensive screening, prevention programs, and medical management to maintain strong and healthy bones.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECOND OPINION & CONSULTATION -->
+  <section class="py-8 bg-white">
+    <div class="container max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-5 reveal-left">
+          <div class="rounded-3xl overflow-hidden shadow-xl">
+            <img src="/assets/Img/doctor-consulting.png" alt="Second Opinion" class="w-full">
+          </div>
+        </div>
+        <div class="md:col-span-7 reveal-right">
+          <span class="px-4 py-1.5 bg-sky-100 text-sky-700 rounded-3xl text-xs font-medium">Expert Advice</span>
+          <h2 class="section-title text-gray-900 mt-5 mb-4">Second Opinion & Consultation</h2>
+          <p class="text-gray-600">
+            Get expert second opinions from our senior orthopedic surgeons before any major procedure or surgery.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div id="footer-placeholder"></div>
+
+  <script>
+    // Load Header & Footer
+    function loadPartial(url, placeholderId) {
+      fetch(url)
+        .then(response => response.text())
+        .then(html => {
+          const element = document.getElementById(placeholderId);
+          if (element) element.innerHTML = html;
+        })
+        .catch(err => console.log('Error loading partial:', err));
+    }
+
+    window.addEventListener('load', () => {
+      loadPartial('/components/header.html', 'header-placeholder');
+      loadPartial('/components/footer.html', 'footer-placeholder');
+
+      // Scroll Reveal
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+        observer.observe(el);
+      });
+    });
+  </script>
+
+  <!-- Header JS for Book Appointment -->
+  <script src="/assets/JS/header.js"></script>
+</body>
+</html>

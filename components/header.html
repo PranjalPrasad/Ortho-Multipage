@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityOrtho - Orthopedic Care</title>
+    <link rel="stylesheet" href="/assets/css/header.css">
+    <link rel="stylesheet" href="/assets/css/global.css">
+</head>
+<body>
+   <!-- components/header.html -->
+<header class="header">
+  <nav>
+    <!-- Logo -->
+    <div id="logo">
+      <span>City</span>Ortho
+    </div>
+
+    <!-- Desktop Navigation -->
+    <ul class="links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/about-us.html">About Us</a></li>
+      <li><a href="/services.html">Services</a></li>
+      <li><a href="/other-services.html">Other Services</a></li>
+      <li><a href="/branches.html">Branches</a></li>
+      <li><a href="/contact-us.html">Contact us</a></li>
+      <li><a href="/gallery.html">Gallery</a></li>
+    </ul>
+
+    <button onclick="openBookModal()" class="book-btn">
+      Book Appointment <span class="arrow">▶</span>
+    </button>
+
+    <!-- Mobile Hamburger -->
+    <button onclick="toggleMobileMenu()" class="hamburger">☰</button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about-us.html">About Us</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="other-services.html">Other Services</a></li>
+      <li><a href="branches.html">Branches</a></li>
+      <li><a href="location.html">Location</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul>
+    <button onclick="openBookModal()" class="book-btn mobile-book-btn">
+      Book Appointment <span class="arrow">▶</span>
+    </button>
+  </div>
+</header>
+
+<script src="/assets/JS/header.js"></script>
+</body>
+</html>
