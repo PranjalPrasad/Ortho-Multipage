@@ -23,12 +23,10 @@
       font-family: 'Cinzel', serif;
     }
 
-    /* Critical responsive fixes from your ref */
     body { overflow-x: hidden; width: 100%; position: relative; }
     img, video, svg { max-width: 100%; height: auto; }
     * { box-sizing: border-box; }
 
-    /* CityOrtho Blue Theme */
     :root {
       --city-blue: #0EA5E9;
       --city-dark-blue: #0284C8;
@@ -38,7 +36,6 @@
     .bg-city-blue { background-color: var(--city-blue); }
     .hover\:bg-city-dark-blue:hover { background-color: var(--city-dark-blue); }
 
-    /* Ortho Hero Animation */
     .ortho-float {
       animation: orthoFloat 7s ease-in-out infinite;
     }
@@ -59,92 +56,106 @@
     .reveal-left { transform: translateX(-80px); }
     .reveal-right { transform: translateX(80px); }
 
-    /* Service Card Styles with Background Images */
-    .service-card-modern {
-      position: relative;
-      background-size: cover;
-      background-position: center;
-      border-radius: 1.5rem;
-      overflow: hidden;
-      transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-      cursor: pointer;
-      min-height: 280px;
+    /* ===== SERVICES SECTION — Circle Card Style (matches screenshot) ===== */
+    .service-circle-card {
       display: flex;
-      align-items: flex-end;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
     }
-    
-    .service-card-modern::before {
+
+    .service-circle-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .service-circle-img-wrap {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 12px 32px -8px rgba(14, 165, 233, 0.28);
+      transition: box-shadow 0.35s ease;
+      flex-shrink: 0;
+    }
+
+    .service-circle-card:hover .service-circle-img-wrap {
+      box-shadow: 0 20px 40px -10px rgba(14, 165, 233, 0.45);
+    }
+
+    .service-circle-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .service-circle-card:hover .service-circle-img-wrap img {
+      transform: scale(1.08);
+    }
+
+    /* Blue ring on hover */
+    .service-circle-img-wrap::after {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(135deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.75) 100%);
-      transition: all 0.5s ease;
-      z-index: 1;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      transition: border-color 0.35s ease;
     }
-    
-    .service-card-modern:hover::before {
-      background: linear-gradient(135deg, rgba(14,165,233,0.7) 0%, rgba(2,132,200,0.85) 100%);
+
+    .service-circle-card:hover .service-circle-img-wrap::after {
+      border-color: #0EA5E9;
     }
-    
-    .service-card-modern:hover {
-      transform: translateY(-12px) scale(1.02);
-      box-shadow: 0 30px 40px -15px rgba(14, 165, 233, 0.4);
-    }
-    
-    .service-card-content {
-      position: relative;
-      z-index: 2;
-      padding: 1.8rem;
-      color: white;
-      width: 100%;
-      transform: translateY(0);
-      transition: transform 0.4s ease;
-    }
-    
-    .service-card-modern:hover .service-card-content {
-      transform: translateY(-5px);
-    }
-    
-    .service-icon {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-      display: inline-block;
-      transition: transform 0.3s ease;
-    }
-    
-    .service-card-modern:hover .service-icon {
-      transform: scale(1.1) rotate(5deg);
-    }
-    
-    .service-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
+
+    .service-circle-title {
       font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
     }
-    
-    .service-desc {
-      font-size: 0.875rem;
-      opacity: 0.9;
-      line-height: 1.4;
+
+    .service-circle-desc {
+      font-size: 0.8rem;
+      color: #64748b;
+      line-height: 1.55;
+      max-width: 160px;
     }
-    
-    /* Card animation on scroll */
-    .service-card-modern {
+
+    /* Animate cards in */
+    .service-circle-card {
       opacity: 0;
       transform: translateY(40px);
-      transition: opacity 0.6s ease, transform 0.6s ease, all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
-    
-    .service-card-modern.animated {
+
+    .service-circle-card.animated {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Video Banner Styles - Made height smaller */
+    .service-circle-card.animated:hover {
+      transform: translateY(-10px);
+    }
+
+    @media (max-width: 768px) {
+      .service-circle-img-wrap { width: 130px; height: 130px; }
+      .service-circle-desc { max-width: 130px; font-size: 0.75rem; }
+      .service-circle-title { font-size: 0.9rem; }
+    }
+
+    @media (max-width: 480px) {
+      .service-circle-img-wrap { width: 110px; height: 110px; }
+    }
+    /* ===== END SERVICES CIRCLE CARD STYLES ===== */
+
     .video-banner {
       position: relative;
       width: 100%;
@@ -220,14 +231,8 @@
     }
     
     @keyframes pulseRing {
-      0% {
-        transform: scale(0.8);
-        opacity: 0.8;
-      }
-      100% {
-        transform: scale(1.4);
-        opacity: 0;
-      }
+      0% { transform: scale(0.8); opacity: 0.8; }
+      100% { transform: scale(1.4); opacity: 0; }
     }
     
     .pulse-ring {
@@ -240,25 +245,115 @@
       pointer-events: none;
     }
     
-    /* Remove default margin between hero and about section - only 2px spacing */
-    .hero {
-      margin-bottom: 2px;
-    }
-    #about {
-      margin-top: 0;
-      padding-top: 0;
+    .hero { margin-bottom: 0px; }
+    #about { margin-top: 0; padding-top: 0; }
+    #about { margin-bottom: 5px; }
+    #services { margin-top: 0; padding-top: 0; }
+
+    /* ===== ABOUT SECTION — Screenshot style ===== */
+    .about-section {
+      background: #ffffff;
+      padding: 80px 0;
+      overflow: hidden;
     }
 
-    /* Set spacing between about and services section to exactly 5px */
-    #about {
-      margin-bottom: 5px;
-    }
-    #services {
-      margin-top: 0;
-      padding-top: 0;
+    .about-image-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 420px;
     }
 
-    /* ===== BRANCHES SECTION STYLES (attractive, curvy borders) ===== */
+    .about-arc {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-58%, -50%);
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: #0ea5e9;
+      z-index: 1;
+    }
+
+    .about-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 0px;
+      width: 130px;
+      height: 130px;
+      z-index: 0;
+      background-image: radial-gradient(circle, #cbd5e1 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+    }
+
+    .about-circle-img {
+      position: relative;
+      z-index: 2;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 6px solid white;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+    }
+
+    .about-content {
+      padding-left: 40px;
+    }
+
+    .about-content h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .about-content p {
+      font-size: 0.95rem;
+      color: #475569;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .about-read-btn {
+      display: inline-block;
+      margin-top: 10px;
+      background: #0ea5e9;
+      color: white;
+      font-family: 'Nunito Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .about-read-btn:hover {
+      background: #0284c8;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .about-section { padding: 50px 0; }
+      .about-image-wrapper { min-height: 300px; margin-bottom: 32px; }
+      .about-arc { width: 240px; height: 240px; }
+      .about-circle-img { width: 230px; height: 230px; }
+      .about-content { padding-left: 0; }
+      .about-dots { width: 90px; height: 90px; }
+    }
+
+    /* ===== BRANCHES SECTION STYLES ===== */
     .branches-section {
       background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
       position: relative;
@@ -389,220 +484,211 @@
       margin: 0.5rem auto 0 auto;
     }
     @media (max-width: 768px) {
-      .branch-image {
-        height: 180px;
-      }
-      .branch-name {
-        font-size: 1.1rem;
-      }
-      .branch-info {
-        padding: 1.2rem;
-      }
+      .branch-image { height: 180px; }
+      .branch-name { font-size: 1.1rem; }
+      .branch-info { padding: 1.2rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- HEADER - Your common header (with CityOrtho style) -->
+  <!-- HEADER -->
   <div id="header-placeholder"></div>
 
-<!-- HERO SECTION - Minimized Height + Auto Carousel (10 seconds) -->
-<section class="hero relative min-h-[85vh] flex items-center overflow-hidden bg-gray-900">
+  <!-- HERO SECTION -->
+  <section class="hero relative min-h-[105vh] flex items-end overflow-hidden bg-gray-900" style="padding-bottom: 0;">
 
-  <!-- 3-Image Carousel -->
-  <div id="hero-carousel" class="absolute inset-0">
-    
-    <!-- Slide 1 -->
-    <div class="carousel-slide absolute inset-0 opacity-100 transition-opacity duration-1000 ease-in-out"
-         style="background-image: url('/assets/Img/hero-banner-1.png'); 
-                background-size: cover; 
-                background-position: center;">
-      <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent"></div>
+    <div id="hero-carousel" class="absolute inset-0">
+      <div class="carousel-slide absolute inset-0 opacity-100 transition-opacity duration-1000 ease-in-out"
+           style="background-image: url('/assets/Img/hero-banner-1.png');
+                  background-size: cover; background-position: center;">
+        <div class="absolute inset-0" style="background: linear-gradient(to right, rgba(8,20,40,0.72) 0%, rgba(8,20,40,0.40) 50%, rgba(8,20,40,0.15) 100%);"></div>
+      </div>
+      <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out"
+           style="background-image: url('/assets/Img/hero-banner-2.png');
+                  background-size: cover; background-position: center;">
+        <div class="absolute inset-0" style="background: linear-gradient(to right, rgba(8,20,40,0.72) 0%, rgba(8,20,40,0.40) 50%, rgba(8,20,40,0.15) 100%);"></div>
+      </div>
+      <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out"
+           style="background-image: url('/assets/Img/hero-banner-3.png');
+                  background-size: cover; background-position: center;">
+        <div class="absolute inset-0" style="background: linear-gradient(to right, rgba(8,20,40,0.72) 0%, rgba(8,20,40,0.40) 50%, rgba(8,20,40,0.15) 100%);"></div>
+      </div>
     </div>
 
-    <!-- Slide 2 -->
-    <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out"
-         style="background-image: url('/assets/Img/hero-banner-2.png'); 
-                background-size: cover; 
-                background-position: center;">
-      <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent"></div>
-    </div>
-
-    <!-- Slide 3 -->
-    <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out"
-         style="background-image: url('/assets/Img/hero-banner-3.png'); 
-                background-size: cover; 
-                background-position: center;">
-      <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent"></div>
-    </div>
-  </div>
-
-  <!-- Content - Buttons and Stats moved SIGNIFICANTLY DOWNWARD with margin-top auto and padding-top -->
-  <div class="container relative z-10 max-w-4xl mx-auto px-6 text-center md:text-left mt-auto pt-80 pb-20">
-    <!-- <div class="max-w-2xl">
-      <div class="flex flex-wrap justify-center md:justify-start gap-4 mb-8">
-        <a href="#services" 
-           class="bg-white text-sky-700 hover:bg-sky-50 px-9 py-4 rounded-full text-lg font-semibold transition-all">
-          Our Services
-        </a>
-        <button onclick="document.getElementById('book-btn').click()" 
-                class="book-btn text-white px-9 py-4 rounded-full text-lg font-semibold flex items-center gap-3">
-          Book Appointment 
-          <span class="text-2xl leading-none">→</span>
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-12"
+         style="padding-bottom: 80px; padding-top: 140px;">
+      <div class="max-w-xl">
+        <h1 style="font-family: 'Poppins', sans-serif; font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 700; color: white; line-height: 1.18; margin-bottom: 16px;">
+          Orthopedic Care<br>for Every Joint
+        </h1>
+        <p style="font-family: 'Poppins', sans-serif; font-size: 0.92rem; color: rgba(255,255,255,0.82); line-height: 1.7; margin-bottom: 28px; max-width: 380px;">
+          At CityOrtho, we believe everyone deserves a healthy, active life. Whether you need joint replacement, spine care, or sports injury rehabilitation.
+        </p>
+        <button onclick="openBookModal()"
+                style="background: #0ea5e9; color: white; border: none; padding: 14px 36px; border-radius: 9999px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 15px; cursor: pointer; transition: background 0.3s, transform 0.2s; display: inline-block;"
+                onmouseover="this.style.background='#0284c8'; this.style.transform='translateY(-2px)'"
+                onmouseout="this.style.background='#0ea5e9'; this.style.transform='translateY(0)'">
+          Book appointment
         </button>
       </div>
 
-      <div class="flex justify-center md:justify-start items-center gap-8 text-white/80 text-sm mt-12">
-        <div>⭐ 4.9/5 <span class="block text-xs">280+ Reviews</span></div>
-        <div class="h-8 w-px bg-white/30"></div>
-        <div>15,000+ <span class="block text-xs">Patients Treated</span></div>
+      <div style="position: absolute; bottom: 80px; right: 48px; text-align: right; color: white;">
+        <div style="color: #f59e0b; font-size: 1.1rem; letter-spacing: 3px; margin-bottom: 2px;">★★★★★</div>
+        <div style="font-size: 1.1rem; font-weight: 700; font-family: 'Poppins', sans-serif;">5.0</div>
+        <div style="font-size: 0.72rem; opacity: 0.85; font-family: 'Poppins', sans-serif;">203 Google reviews</div>
       </div>
-    </div> -->
-  </div>
+    </div>
 
-  <!-- Bottom Wave -->
-  <svg class="absolute bottom-0 left-0 w-full h-24 text-white" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="currentColor"/>
-  </svg>
-</section>
+    <svg class="absolute bottom-0 left-0 w-full h-24 text-white" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="currentColor"/>
+    </svg>
+  </section>
 
 
-
-  <!-- ABOUT SECTION - Minimized height -->
-  <section id="about" class="bg-white" style="padding-top: 0; padding-bottom: 0;">
+  <!-- ===== ABOUT SECTION — Redesigned to match screenshot ===== -->
+  <section id="about" class="about-section">
     <div class="container max-w-6xl mx-auto px-6">
-      <div class="grid md:grid-cols-12 gap-12 items-center">
-        <div class="md:col-span-7 reveal-left">
-          <span class="px-5 py-2 bg-sky-100 text-sky-700 rounded-3xl text-sm font-medium">Since 2018 • Pune</span>
-          <h2 class="section-title text-3xl md:text-4xl text-gray-900 mt-4 mb-4 leading-tight">
-            Healing Bones,<br>Restoring Lives
-          </h2>
-          <p class="text-base text-gray-600 leading-relaxed">
-            CityOrtho provides world-class orthopedic care with modern techniques, experienced surgeons, 
-            and compassionate treatment for all bone and joint conditions.
-          </p>
-          <div class="mt-4 grid grid-cols-2 gap-6">
-            <div class="flex gap-3">
-              <span class="text-3xl">🦵</span>
-              <div>
-                <h4 class="font-semibold text-lg">Joint Replacement</h4>
-                <p class="text-gray-600 text-sm">Knee • Hip • Shoulder</p>
-              </div>
-            </div>
-            <div class="flex gap-3">
-              <span class="text-3xl">🏃‍♂️</span>
-              <div>
-                <h4 class="font-semibold text-lg">Sports Medicine</h4>
-                <p class="text-gray-600 text-sm">Arthroscopy & Rehab</p>
-              </div>
-            </div>
-          </div>
+      <div class="grid md:grid-cols-2 gap-0 items-center">
+
+        <!-- LEFT: Circular image with teal arc + dot pattern -->
+        <div class="about-image-wrapper reveal-left">
+          <!-- Dot grid decoration — bottom left -->
+          <div class="about-dots"></div>
+          <!-- Teal arc circle behind image -->
+          <div class="about-arc"></div>
+          <!-- Circular doctor image -->
+          <img
+            src="/assets/Img/doctor-consulting.png"
+            alt="CityOrtho Doctor Consulting Patient"
+            class="about-circle-img"
+          />
         </div>
 
-        <div class="md:col-span-5 reveal-right">
-          <div class="rounded-2xl overflow-hidden shadow-xl">
-            <img src="/assets/Img/doctor-consulting.png" 
-                 alt="Orthopedic Consultation" class="w-full">
-          </div>
+        <!-- RIGHT: Text content -->
+        <div class="about-content reveal-right">
+          <h2>
+            We Care For<br>Your Bone Health
+          </h2>
+          <p>
+            We will instruct and guide our patients on the exceptionally important value of orthopedic wellness and what every individual can do to keep their bones and joints strong during their lifetime. We are committed to offering our patients world-class orthopedic care in a compassionate and professional way.
+          </p>
+          <p>
+            Our best-in-class surgical innovation, and in particular our ongoing expert training program for every member of our orthopedic team, has a remarkable influence in achieving that objective and ensuring the best outcomes for every patient.
+          </p>
+          <a href="/about-us.html" class="about-read-btn">Read More</a>
         </div>
+
       </div>
     </div>
   </section>
+  <!-- ===== END ABOUT SECTION ===== -->
 
-  <!-- SERVICES SECTION - With 6 realistic service cards, 3 per row -->
-  <section id="services" class="bg-gray-50" style="padding-top: 2rem; padding-bottom: 2rem;">
+
+  <!-- ===== SERVICES SECTION — Circle Card Layout (matches screenshot) ===== -->
+  <section id="services" class="bg-gray-50" style="padding-top: 3.5rem; padding-bottom: 3.5rem;">
     <div class="container max-w-6xl mx-auto px-6">
-      <div class="text-center mb-10 reveal">
+
+      <!-- Section heading -->
+      <div class="text-center mb-12 reveal">
         <span class="px-5 py-2 bg-sky-100 text-sky-700 rounded-full text-sm font-medium">Our Specialties</span>
         <h2 class="section-title text-4xl mt-3 text-gray-900">Comprehensive Orthopedic Services</h2>
         <p class="text-gray-600 mt-2 text-sm">Advanced treatments with personalized care</p>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Card 1 - Knee Replacement -->
-        <div class="service-card-modern reveal" style="background-image: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&h=400&fit=crop'); transition-delay: 0ms;">
-          <div class="service-card-content">
-            <h3 class="service-title">Knee Replacement</h3>
-            <p class="service-desc">Total & partial knee replacement with advanced robotics and fast recovery protocols.</p>
+      <!-- Circle cards grid — 3 per row on desktop, 2 on tablet, 2 on mobile -->
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 2rem;" class="services-circle-grid">
+
+        <div class="service-circle-card" style="transition-delay: 0ms;">
+          <div class="service-circle-img-wrap">
+            <img src="/assets/Img/1.webp" alt="Knee Replacement" />
           </div>
+          <h3 class="service-circle-title">Knee Replacement</h3>
+          <p class="service-circle-desc">Total &amp; partial knee replacement with advanced robotics and fast recovery protocols.</p>
         </div>
 
-        <!-- Card 2 - Hip Replacement -->
-        <div class="service-card-modern reveal" style="background-image: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=600&h=400&fit=crop'); transition-delay: 100ms;">
-          <div class="service-card-content">
-            <h3 class="service-title">Hip Replacement</h3>
-            <p class="service-desc">Minimally invasive hip replacement surgery with superior outcomes and less pain.</p>
+        <div class="service-circle-card" style="transition-delay: 100ms;">
+          <div class="service-circle-img-wrap">
+            <img src="/assets/Img/2.jpeg" alt="Hip Replacement" />
           </div>
+          <h3 class="service-circle-title">Hip Replacement</h3>
+          <p class="service-circle-desc">Minimally invasive hip replacement surgery with superior outcomes and less pain.</p>
         </div>
 
-        <!-- Card 3 - Shoulder Surgery -->
-        <div class="service-card-modern reveal" style="background-image: url('https://images.unsplash.com/photo-1584017911766-d451b3d6e1e5?w=600&h=400&fit=crop'); transition-delay: 200ms;">
-          <div class="service-card-content">
-            <h3 class="service-title">Shoulder Surgery</h3>
-            <p class="service-desc">Arthroscopic rotator cuff repair, shoulder replacement, and instability treatment.</p>
+        <div class="service-circle-card" style="transition-delay: 200ms;">
+          <div class="service-circle-img-wrap">
+            <img src="/assets/Img/3.webp" alt="Shoulder Surgery" />
           </div>
+          <h3 class="service-circle-title">Shoulder Surgery</h3>
+          <p class="service-circle-desc">Arthroscopic rotator cuff repair, shoulder replacement, and instability treatment.</p>
         </div>
 
-        <!-- Card 4 - Sports Medicine -->
-        <div class="service-card-modern reveal" style="background-image: url('https://images.unsplash.com/photo-1517649763962-0c623066013b?w=600&h=400&fit=crop'); transition-delay: 300ms;">
-          <div class="service-card-content">
-            <h3 class="service-title">Sports Medicine</h3>
-            <p class="service-desc">ACL reconstruction, meniscus repair, and comprehensive sports injury rehabilitation.</p>
+        <div class="service-circle-card" style="transition-delay: 300ms;">
+          <div class="service-circle-img-wrap">
+            <img src="/assets/Img/4.jpeg" alt="Sports Medicine" />
           </div>
+          <h3 class="service-circle-title">Sports Medicine</h3>
+          <p class="service-circle-desc">ACL reconstruction, meniscus repair, and comprehensive sports injury rehabilitation.</p>
         </div>
 
-        <!-- Card 5 - Spine Care -->
-        <div class="service-card-modern reveal" style="background-image: url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop'); transition-delay: 400ms;">
-          <div class="service-card-content">
-            <h3 class="service-title">Spine Care</h3>
-            <p class="service-desc">Disc replacement, spinal fusion, and minimally invasive spine surgeries.</p>
+        <div class="service-circle-card" style="transition-delay: 400ms;">
+          <div class="service-circle-img-wrap">
+            <img src="/assets/Img/5.png" alt="Spine Care" />
           </div>
+          <h3 class="service-circle-title">Spine Care</h3>
+          <p class="service-circle-desc">Disc replacement, spinal fusion, and minimally invasive spine surgeries.</p>
         </div>
 
-        <!-- Card 6 - Fracture Trauma -->
-        <div class="service-card-modern reveal" style="background-image: url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=600&h=400&fit=crop'); transition-delay: 500ms;">
-          <div class="service-card-content">
-            <h3 class="service-title">Fracture Trauma</h3>
-            <p class="service-desc">Complex fracture management, polytrauma care, and emergency orthopedic services.</p>
+        <div class="service-circle-card" style="transition-delay: 500ms;">
+          <div class="service-circle-img-wrap">
+            <img src="/assets/Img/6.jpg" alt="Fracture Trauma" />
           </div>
+          <h3 class="service-circle-title">Fracture Trauma</h3>
+          <p class="service-circle-desc">Complex fracture management, polytrauma care, and emergency orthopedic services.</p>
         </div>
+
       </div>
 
-      <div class="text-center mt-8">
+      <!-- Responsive grid override for tablet/mobile -->
+      <style>
+        @media (max-width: 900px) {
+          .services-circle-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 2rem 1.5rem !important; }
+        }
+        @media (max-width: 480px) {
+          .services-circle-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1.5rem 1rem !important; }
+        }
+      </style>
+
+      <div class="text-center mt-10">
         <a href="services.html" class="text-sky-600 font-medium text-base hover:underline inline-flex items-center gap-1">
-          View All Services → 
+          View All Services →
         </a>
       </div>
+
     </div>
   </section>
+  <!-- ===== END SERVICES SECTION ===== -->
 
-  <!-- VIDEO BANNER SECTION - Made height smaller -->
+  <!-- VIDEO BANNER SECTION -->
   <section class="py-8 bg-white">
     <div class="container max-w-5xl mx-auto px-6">
       <div class="video-banner reveal">
-        <!-- Dummy video - using a placeholder video from sample (will be replaced with your actual video) -->
         <video poster="" muted loop>
           <source src="/assets/Img/ortho-home-page-video.mp4" type="video/mp4">
           Your browser does not support the video tag.
         </video>
-        
-        <!-- Overlay with text and play button -->
         <div class="video-overlay">
           <div class="play-icon" onclick="this.parentElement.parentElement.querySelector('video').play(); this.style.display='none';">
             ▶
           </div>
           <div class="pulse-ring" style="display: none;"></div>
           <h3 class="video-title">Watch Our Journey</h3>
-          <!-- <p class="video-subtitle">Advanced Orthopedic Care • State-of-the-Art Facility • Expert Surgeons</p> -->
         </div>
       </div>
-      
-      <!-- Optional: Small caption below video -->
-      <!-- <p class="text-center text-gray-500 text-xs mt-2 reveal">🎥 Advanced Orthopedic Procedures • Patient Success Stories • Expert Insights</p> -->
     </div>
   </section>
 
-  <!-- ===== BRANCHES SECTION (Attractive Design with Curvy Borders - 6 Branches) ===== -->
+  <!-- BRANCHES SECTION -->
   <section class="branches-section py-16 relative">
     <div class="container max-w-6xl mx-auto px-6 relative z-10">
       <div class="text-center mb-12 reveal">
@@ -613,144 +699,96 @@
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- Branch 1 - Koregaon Park -->
         <div class="branch-card reveal" style="transition-delay: 0ms;">
           <div class="branch-image" style="background-image: url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=600&h=400&fit=crop');">
             <div class="branch-badge">⭐ Main Center</div>
           </div>
           <div class="branch-info">
-            <div class="branch-name">
-              <span>🏛️</span> Koregaon Park
-            </div>
-            <div class="branch-address">
-              <span>📍</span> Survey No. 25, Lane No. 7, Koregaon Park Annexe, Pune - 411001
-            </div>
+            <div class="branch-name"><span>🏛️</span> Koregaon Park</div>
+            <div class="branch-address"><span>📍</span> Survey No. 25, Lane No. 7, Koregaon Park Annexe, Pune - 411001</div>
             <div class="branch-contact">
-              <div class="branch-phone">
-                <span>📞</span> +91 20 4123 4567
-              </div>
+              <div class="branch-phone"><span>📞</span> +91 20 4123 4567</div>
               <a href="#" class="branch-btn" onclick="alert('Direction feature coming soon'); return false;">Get Directions →</a>
             </div>
           </div>
         </div>
 
-        <!-- Branch 2 - Hinjawadi -->
         <div class="branch-card reveal" style="transition-delay: 100ms;">
           <div class="branch-image" style="background-image: url('https://images.unsplash.com/photo-1577412647305-991150c7d163?w=600&h=400&fit=crop');">
             <div class="branch-badge">⭐ IT Hub</div>
           </div>
           <div class="branch-info">
-            <div class="branch-name">
-              <span>🏭</span> Hinjawadi
-            </div>
-            <div class="branch-address">
-              <span>📍</span> Phase 3, Rajiv Gandhi Infotech Park, Hinjawadi, Pune - 411057
-            </div>
+            <div class="branch-name"><span>🏭</span> Hinjawadi</div>
+            <div class="branch-address"><span>📍</span> Phase 3, Rajiv Gandhi Infotech Park, Hinjawadi, Pune - 411057</div>
             <div class="branch-contact">
-              <div class="branch-phone">
-                <span>📞</span> +91 20 6789 1234
-              </div>
+              <div class="branch-phone"><span>📞</span> +91 20 6789 1234</div>
               <a href="#" class="branch-btn" onclick="alert('Direction feature coming soon'); return false;">Get Directions →</a>
             </div>
           </div>
         </div>
 
-        <!-- Branch 3 - Kothrud -->
         <div class="branch-card reveal" style="transition-delay: 200ms;">
           <div class="branch-image" style="background-image: url('https://images.unsplash.com/photo-1628595351029-c2bf17511435?w=600&h=400&fit=crop');">
             <div class="branch-badge">⭐ Family Care</div>
           </div>
           <div class="branch-info">
-            <div class="branch-name">
-              <span>🏘️</span> Kothrud
-            </div>
-            <div class="branch-address">
-              <span>📍</span> Near Mayur Colony, Paud Road, Kothrud, Pune - 411038
-            </div>
+            <div class="branch-name"><span>🏘️</span> Kothrud</div>
+            <div class="branch-address"><span>📍</span> Near Mayur Colony, Paud Road, Kothrud, Pune - 411038</div>
             <div class="branch-contact">
-              <div class="branch-phone">
-                <span>📞</span> +91 20 2543 9876
-              </div>
+              <div class="branch-phone"><span>📞</span> +91 20 2543 9876</div>
               <a href="#" class="branch-btn" onclick="alert('Direction feature coming soon'); return false;">Get Directions →</a>
             </div>
           </div>
         </div>
 
-        <!-- Branch 4 - Viman Nagar -->
         <div class="branch-card reveal" style="transition-delay: 300ms;">
           <div class="branch-image" style="background-image: url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&h=400&fit=crop');">
             <div class="branch-badge">⭐ Airport Road</div>
           </div>
           <div class="branch-info">
-            <div class="branch-name">
-              <span>✈️</span> Viman Nagar
-            </div>
-            <div class="branch-address">
-              <span>📍</span> Clover Park, Near Phoenix Mall, Viman Nagar, Pune - 411014
-            </div>
+            <div class="branch-name"><span>✈️</span> Viman Nagar</div>
+            <div class="branch-address"><span>📍</span> Clover Park, Near Phoenix Mall, Viman Nagar, Pune - 411014</div>
             <div class="branch-contact">
-              <div class="branch-phone">
-                <span>📞</span> +91 20 3456 7890
-              </div>
+              <div class="branch-phone"><span>📞</span> +91 20 3456 7890</div>
               <a href="#" class="branch-btn" onclick="alert('Direction feature coming soon'); return false;">Get Directions →</a>
             </div>
           </div>
         </div>
 
-        <!-- Branch 5 - Baner -->
         <div class="branch-card reveal" style="transition-delay: 400ms;">
           <div class="branch-image" style="background-image: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&h=400&fit=crop');">
             <div class="branch-badge">⭐ Premium Care</div>
           </div>
           <div class="branch-info">
-            <div class="branch-name">
-              <span>🌳</span> Baner
-            </div>
-            <div class="branch-address">
-              <span>📍</span> Balewadi High Street, Near Parihar Chowk, Baner, Pune - 411045
-            </div>
+            <div class="branch-name"><span>🌳</span> Baner</div>
+            <div class="branch-address"><span>📍</span> Balewadi High Street, Near Parihar Chowk, Baner, Pune - 411045</div>
             <div class="branch-contact">
-              <div class="branch-phone">
-                <span>📞</span> +91 20 4987 1236
-              </div>
+              <div class="branch-phone"><span>📞</span> +91 20 4987 1236</div>
               <a href="#" class="branch-btn" onclick="alert('Direction feature coming soon'); return false;">Get Directions →</a>
             </div>
           </div>
         </div>
 
-        <!-- Branch 6 - Hadapsar -->
         <div class="branch-card reveal" style="transition-delay: 500ms;">
           <div class="branch-image" style="background-image: url('https://images.unsplash.com/photo-1582719471381-7cb9fef9b1b8?w=600&h=400&fit=crop');">
             <div class="branch-badge">⭐ Industrial Area</div>
           </div>
           <div class="branch-info">
-            <div class="branch-name">
-              <span>🏭</span> Hadapsar
-            </div>
-            <div class="branch-address">
-              <span>📍</span> Magarpatta Road, Near Pulse Hospital, Hadapsar, Pune - 411028
-            </div>
+            <div class="branch-name"><span>🏭</span> Hadapsar</div>
+            <div class="branch-address"><span>📍</span> Magarpatta Road, Near Pulse Hospital, Hadapsar, Pune - 411028</div>
             <div class="branch-contact">
-              <div class="branch-phone">
-                <span>📞</span> +91 20 5678 4321
-              </div>
+              <div class="branch-phone"><span>📞</span> +91 20 5678 4321</div>
               <a href="#" class="branch-btn" onclick="alert('Direction feature coming soon'); return false;">Get Directions →</a>
             </div>
           </div>
         </div>
       </div>
-      
-      <div class="text-center mt-10 reveal">
-        <!-- <p class="text-sky-600 text-sm flex items-center justify-center gap-2">
-          <span class="inline-block w-2 h-2 bg-sky-500 rounded-full"></span> 
-          All branches equipped with advanced diagnostic & surgical facilities
-          <span class="inline-block w-2 h-2 bg-sky-500 rounded-full"></span>
-        </p> -->
-      </div>
+
+      <div class="text-center mt-10 reveal"></div>
     </div>
   </section>
 
-  <!-- TRUST / STATS BAR - Minimized height -->
+  <!-- TRUST / STATS BAR -->
   <section class="py-10 bg-sky-600 text-white">
     <div class="container max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-y-6 text-center">
       <div class="reveal">
@@ -774,99 +812,83 @@
 
   <!-- FOOTER -->
   <div id="footer-placeholder"></div>
-<script>
-  // Load Header & Footer (your ref style)
-  function loadPartial(url, placeholderId) {
-    fetch(url)
-      .then(response => response.text())
-      .then(html => {
-        const element = document.getElementById(placeholderId);
-        if (element) element.innerHTML = html;
-      })
-      .catch(err => console.log('Error loading partial:', err));
-  }
 
-  // Carousel - Changes every 10 seconds
-  function initHeroCarousel() {
-    const slides = document.querySelectorAll('.carousel-slide');
-    let current = 0;
-    const delay = 10000; // 10 seconds
-
-    function showNext() {
-      slides[current].style.opacity = '0';
-      current = (current + 1) % slides.length;
-      slides[current].style.opacity = '1';
+  <script>
+    function loadPartial(url, placeholderId) {
+      fetch(url)
+        .then(response => response.text())
+        .then(html => {
+          const element = document.getElementById(placeholderId);
+          if (element) element.innerHTML = html;
+        })
+        .catch(err => console.log('Error loading partial:', err));
     }
 
-    // Start carousel
-    setInterval(showNext, delay);
-  }
+    function initHeroCarousel() {
+      const slides = document.querySelectorAll('.carousel-slide');
+      let current = 0;
+      const delay = 10000;
+      function showNext() {
+        slides[current].style.opacity = '0';
+        current = (current + 1) % slides.length;
+        slides[current].style.opacity = '1';
+      }
+      setInterval(showNext, delay);
+    }
 
-  // Animate service cards on scroll
-  function animateServiceCards() {
-    const cards = document.querySelectorAll('.service-card-modern');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animated');
-        }
-      });
-    }, { threshold: 0.15 });
-    
-    cards.forEach(card => observer.observe(card));
-  }
-
-  // Video banner play functionality
-  function initVideoBanner() {
-    const videoBanner = document.querySelector('.video-banner');
-    if (videoBanner) {
-      const video = videoBanner.querySelector('video');
-      const playBtn = videoBanner.querySelector('.play-icon');
-      const overlay = videoBanner.querySelector('.video-overlay');
-      
-      if (playBtn) {
-        playBtn.addEventListener('click', function(e) {
-          e.stopPropagation();
-          if (video) {
-            video.play();
-            overlay.style.opacity = '0';
-            setTimeout(() => {
-              overlay.style.display = 'none';
-            }, 500);
+    function animateServiceCards() {
+      const cards = document.querySelectorAll('.service-circle-card');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animated');
           }
         });
-      }
-      
-      if (video) {
-        video.addEventListener('ended', function() {
-          overlay.style.display = 'flex';
-          overlay.style.opacity = '1';
-          playBtn.style.display = 'flex';
-        });
+      }, { threshold: 0.15 });
+      cards.forEach(card => observer.observe(card));
+    }
+
+    function initVideoBanner() {
+      const videoBanner = document.querySelector('.video-banner');
+      if (videoBanner) {
+        const video = videoBanner.querySelector('video');
+        const playBtn = videoBanner.querySelector('.play-icon');
+        const overlay = videoBanner.querySelector('.video-overlay');
+        if (playBtn) {
+          playBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (video) {
+              video.play();
+              overlay.style.opacity = '0';
+              setTimeout(() => { overlay.style.display = 'none'; }, 500);
+            }
+          });
+        }
+        if (video) {
+          video.addEventListener('ended', function() {
+            overlay.style.display = 'flex';
+            overlay.style.opacity = '1';
+            playBtn.style.display = 'flex';
+          });
+        }
       }
     }
-  }
 
-  window.addEventListener('load', () => {
-    loadPartial('/components/header.html', 'header-placeholder');
-    loadPartial('/components/footer.html', 'footer-placeholder');
+    window.addEventListener('load', () => {
+      loadPartial('/components/header.html', 'header-placeholder');
+      loadPartial('/components/footer.html', 'footer-placeholder');
+      initHeroCarousel();
+      animateServiceCards();
+      initVideoBanner();
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+    });
+  </script>
 
-    initHeroCarousel();   // Start 10-second carousel
-    animateServiceCards(); // Animate service cards
-    initVideoBanner();    // Initialize video banner
-
-    // Scroll Reveal for existing elements
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
-  });
-</script>
-
-  <!-- Your header.js for Book Appointment overlay -->
   <script src="/assets/JS/header.js"></script>
 </body>
 </html>

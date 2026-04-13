@@ -11,40 +11,42 @@
    <!-- components/header.html -->
 <header class="header">
   <nav>
-    <!-- Logo -->
+    <!-- Logo: circle + text matching screenshot style -->
     <div id="logo">
-      <span>City</span>Ortho
+      <div class="logo-circle">CO</div>
+      <span class="logo-text"><span>City</span>Ortho</span>
     </div>
 
-    <!-- Desktop Navigation -->
+    <!-- Desktop Navigation — unchanged links -->
     <ul class="links">
       <li><a href="/index.html">Home</a></li>
       <li><a href="/about-us.html">About Us</a></li>
       <li><a href="/services.html">Services</a></li>
       <li><a href="/other-services.html">Other Services</a></li>
       <li><a href="/branches.html">Branches</a></li>
-      <li><a href="/contact-us.html">Contact us</a></li>
+      <li><a href="/contact-us.html">Contact Us</a></li>
       <li><a href="/gallery.html">Gallery</a></li>
     </ul>
 
-    <button onclick="openBookModal()" class="book-btn">
+    <!-- Book Appointment — function untouched -->
+    <button onclick="openBookModal()" class="book-btn" id="book-btn">
       Book Appointment <span class="arrow">▶</span>
     </button>
 
-    <!-- Mobile Hamburger -->
-    <button onclick="toggleMobileMenu()" class="hamburger">☰</button>
+    <!-- Mobile Hamburger — function untouched -->
+    <button onclick="toggleMobileMenu()" class="hamburger" aria-label="Menu">☰</button>
   </nav>
 
-  <!-- Mobile Menu -->
+  <!-- Mobile Menu — untouched links & function -->
   <div id="mobileMenu" class="mobile-menu">
     <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about-us.html">About Us</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="other-services.html">Other Services</a></li>
-      <li><a href="branches.html">Branches</a></li>
-      <li><a href="location.html">Location</a></li>
-      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/about-us.html">About Us</a></li>
+      <li><a href="/services.html">Services</a></li>
+      <li><a href="/other-services.html">Other Services</a></li>
+      <li><a href="/branches.html">Branches</a></li>
+      <li><a href="/contact-us.html">Contact Us</a></li>
+      <li><a href="/gallery.html">Gallery</a></li>
     </ul>
     <button onclick="openBookModal()" class="book-btn mobile-book-btn">
       Book Appointment <span class="arrow">▶</span>
@@ -52,6 +54,7 @@
   </div>
 </header>
 
+<script src="/assets/JS/header.js"></script>
 <script src="/assets/JS/header.js"></script>
 </body>
 </html>
